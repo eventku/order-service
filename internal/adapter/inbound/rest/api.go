@@ -28,25 +28,16 @@ func (i Inbound) ApiRoutes(app *fiber.App) {
 	ticket.Post("/claim", i.Ticket.Purchase)
 	ticket.Post("/redeem", i.Ticket.Redeem)
 
-	// author area
+	// author area. Register/login/refresh dan CRUD event kini ada di
+	// backoffice-service; token yang diterbitkan di sana divalidasi di sini
+	// lewat JWT_SECRET yang sama (lihat readme.md).
 	author := v1Api.Group("authors")
-
-	// --- auth publik (tanpa token) ---
-	author.Post("/register", i.Author.Register)
-	author.Post("/login", i.Author.Login)
-	author.Post("/refresh", i.Author.Refresh)
-
-	// --- mulai di sini wajib access token role author/admin ---
 	author.Use(middleware.Auth(token.RoleAuthor, token.RoleAdmin))
 
 	// pengelolaan user: pakai ulang daftar user yang sudah ada.
 	author.Get("/users", i.User.GetAll)
 
 	authorEvent := author.Group("events")
-	authorEvent.Get("/", i.Event.GetListEvent)
-	authorEvent.Get("/:id", i.Event.GetOneEvent)
-	authorEvent.Post("/", i.Event.CreateEvent)
-	authorEvent.Get("/:id/form", i.Event.GetEventForm)
 	authorEvent.Get("/:id/tickets", i.Ticket.GetEventTickets)
 	authorEvent.Get("/:id/tickets/export", i.Ticket.ExportEventTickets)
 }

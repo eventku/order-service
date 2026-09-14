@@ -12,10 +12,8 @@ type Repository interface {
 	IGetOneById
 	IGetByID
 	IGetOneByCode
-	ICreate
 	IGetAll
 	IDecrementQuota
-	ICreateFormFields
 	IGetFormFields
 }
 

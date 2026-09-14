@@ -6,9 +6,7 @@ import (
 )
 
 type EventService interface {
-	ICreateEvent
 	IGetListEvent
-	IGetEventForm
 	IGetOneEvent
 }
 
