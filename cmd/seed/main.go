@@ -25,7 +25,6 @@ func main() {
 	}
 
 	err = container.Invoke(func(p pkg.Package) error {
-		seedBuyer(p)
 
 		log.Println("\nseeder selesai.")
 		return nil
@@ -33,15 +32,4 @@ func main() {
 	if err != nil {
 		log.Fatalf("seed: %v", err)
 	}
-}
-
-// seedBuyer menyisipkan user pembeli dengan id=1 (dipakai header x-user-id).
-func seedBuyer(p pkg.Package) {
-	if err := p.DB.Exec(
-		`INSERT INTO users (id, name, email, password) VALUES (1, ?, ?, ?) ON CONFLICT DO NOTHING`,
-		"Budi Santoso", "buyer@warticket.local", "secret",
-	).Error; err != nil {
-		log.Fatalf("seed buyer: %v", err)
-	}
-	log.Printf("buyer          : id=1 buyer@warticket.local (x-user-id)")
 }
