@@ -5,17 +5,16 @@ import (
 	"errors"
 	cacheTicket "go-projects/hexagonal-example/internal/adapter/outbound/cache/ticket"
 	"go-projects/hexagonal-example/internal/adapter/outbound/entity"
+	eventClient "go-projects/hexagonal-example/internal/adapter/outbound/externals/event"
 	ucEntity "go-projects/hexagonal-example/internal/service/entity/ticket"
 	"strconv"
 
 	"github.com/google/uuid"
 	"go.uber.org/zap"
-	"gorm.io/gorm"
 )
 
 func (s service) InitOrder(ctx context.Context, req ucEntity.InitOrderRequest) (ucEntity.InitOrderResponse, error) {
 	var (
-		orm       = s.repository.DB
 		response  ucEntity.InitOrderResponse
 		userIdCtx = ctx.Value("x-user-id").(string)
 		userId, _ = strconv.ParseInt(userIdCtx, 10, 64)
@@ -34,10 +33,11 @@ func (s service) InitOrder(ctx context.Context, req ucEntity.InitOrderRequest) (
 	)
 	log.Info("init order requested")
 
-	// ambil event (tanpa validasi tanggal; date diisi server-side).
-	event, err := s.Repository.Event.GetByID(ctx, orm, req.EventID)
+	// ambil event dari backoffice-service (tanpa validasi tanggal; date diisi
+	// server-side).
+	event, err := s.External.Event.GetByID(ctx, req.EventID)
 	if err != nil {
-		if errors.Is(err, gorm.ErrRecordNotFound) {
+		if errors.Is(err, eventClient.ErrEventNotFound) {
 			log.Warn("event not found")
 			return response, errors.New("event not found")
 		}

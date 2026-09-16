@@ -17,10 +17,7 @@ func (i Inbound) ApiRoutes(app *fiber.App) {
 	user.Get("/", i.User.GetAll)
 	v1Api.Post("/register", i.User.RegisterUser)
 
-	// user guest event
-	event := v1Api.Group("events")
-	event.Get("/", i.Event.GetListEvent)
-	event.Get("/:id", i.Event.GetOneEvent)
+	// browsing event kini di backoffice-service (GET /v1/api/events di sana).
 
 	// user ticket
 	ticket := v1Api.Group("tickets")

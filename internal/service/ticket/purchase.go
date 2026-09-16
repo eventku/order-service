@@ -9,15 +9,34 @@ import (
 	ucEntity "go-projects/hexagonal-example/internal/service/entity/ticket"
 
 	"github.com/google/uuid"
+	"go.uber.org/zap"
 )
 
-func (s service) Purchase(ctx context.Context, req ucEntity.PurchaseRequest) (ucEntity.PurchaseResponse, error) {
+func (s service) Purchase(ctx context.Context, req ucEntity.PurchaseRequest) (response ucEntity.PurchaseResponse, err error) {
 	var (
-		orm       = s.repository.DB
-		response  ucEntity.PurchaseResponse
-		userIdCtx = ctx.Value("x-user-id").(string)
-		userId, _ = strconv.ParseInt(userIdCtx, 10, 64)
+		orm                 = s.repository.DB
+		userIdCtx           = ctx.Value("x-user-id").(string)
+		userId, _           = strconv.ParseInt(userIdCtx, 10, 64)
+		quotaDecremented    bool
+		decrementedEventID  int64
+		decrementedQuantity int64
 	)
+
+	// Kompensasi saga: DecrementQuota kini panggilan HTTP ke backoffice-service,
+	// jadi tidak lagi ikut DB transaction lokal di bawah. Kalau langkah setelah
+	// decrement gagal (insert tiket / commit), kuota di backoffice-service harus
+	// dikembalikan manual di sini.
+	defer func() {
+		if err != nil && quotaDecremented {
+			if compErr := s.External.Event.IncrementQuota(context.Background(), decrementedEventID, decrementedQuantity); compErr != nil {
+				s.logger.Error("failed to compensate event quota after failed purchase",
+					zap.Int64("event_id", decrementedEventID),
+					zap.Int64("quantity", decrementedQuantity),
+					zap.Error(compErr),
+				)
+			}
+		}
+	}()
 
 	// ambil payload init order dari cache; reservasi di-key oleh tx_id yang
 	// sudah diterbitkan saat InitOrder.
@@ -26,15 +45,16 @@ func (s service) Purchase(ctx context.Context, req ucEntity.PurchaseRequest) (uc
 		return response, err
 	}
 
-	// ambil event (tanpa validasi tanggal; date sudah ditentukan server-side).
-	event, err := s.Repository.Event.GetByID(ctx, orm, cachedInitOrder.EventID)
+	// ambil event dari backoffice-service (tanpa validasi tanggal; date sudah
+	// ditentukan server-side).
+	event, err := s.External.Event.GetByID(ctx, cachedInitOrder.EventID)
 	if err != nil {
 		return response, err
 	}
 
 	// event ber-form: email peserta + jawaban formulir (payload checkout) wajib &
 	// divalidasi di sini. Event tanpa form melewati langkah ini.
-	formFields, err := s.Repository.Event.GetFormFieldsByEvent(ctx, orm, event.ID)
+	formFields, err := s.External.Event.GetFormFieldsByEvent(ctx, event.ID)
 	if err != nil {
 		return response, err
 	}
@@ -96,12 +116,15 @@ func (s service) Purchase(ctx context.Context, req ucEntity.PurchaseRequest) (uc
 
 	// Free event, issue tickets immediately. Paid event, wait for payment gateway callback to issue tickets.
 	if cachedInitOrder.Price == 0 {
-		// decrement remaining quota in the database (atomic, locked di level baris).
-		// satu UPDATE untuk seluruh quantity; RowsAffected 0 -> sold out -> rollback.
-		if err = s.Repository.Event.DecrementQuota(ctx, trx, event.ID, cachedInitOrder.Quantity); err != nil {
+		// decrement quota_remaining di backoffice-service. Ini panggilan HTTP,
+		// bukan lagi bagian dari trx lokal — lihat defer kompensasi di atas.
+		if err = s.External.Event.DecrementQuota(ctx, event.ID, cachedInitOrder.Quantity); err != nil {
 			trx.Rollback()
 			return response, err
 		}
+		quotaDecremented = true
+		decrementedEventID = event.ID
+		decrementedQuantity = cachedInitOrder.Quantity
 
 		for i := 0; i < int(cachedInitOrder.Quantity); i++ {
 			ticket := obEntity.UserTicket{
@@ -124,8 +147,8 @@ func (s service) Purchase(ctx context.Context, req ucEntity.PurchaseRequest) (uc
 	} else {
 		// call payment gateway api (event berbayar) -- belum ada, dibiarkan
 		// gateway request (log ke gateway_requests) -- menyusul bareng call gateway
-		// TODO(callback): saat callback sukses, kurangi kuota DB via
-		// Repository.Event.DecrementQuota(ctx, trx, event.ID, quantity) bareng
+		// TODO(callback): saat callback sukses, kurangi kuota via
+		// s.External.Event.DecrementQuota(ctx, event.ID, quantity) bareng
 		// penerbitan tiket. Belum di sini karena tiket paid terbit di callback.
 	}
 

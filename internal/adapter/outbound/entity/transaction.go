@@ -28,9 +28,11 @@ type Transaction struct {
 	AdminFee        float64         `gorm:"column:admin_fee;not null;default:0" json:"admin_fee"`
 	PaymentAt       *time.Time      `gorm:"column:payment_at" json:"payment_at,omitempty"`
 
-	User   User  `gorm:"foreignKey:UserID;references:ID" json:"user"`
-	Event  Event `gorm:"foreignKey:EventID;references:ID" json:"event"`
-	Author User  `gorm:"foreignKey:AuthorID;references:ID" json:"author"`
+	// Event tidak lagi di-preload di sini: data event ada di backoffice-service
+	// (lihat internal/adapter/outbound/externals/event). event_id tetap FK ke
+	// tabel events di DB yang sama untuk sekarang (lihat readme.md).
+	User   User `gorm:"foreignKey:UserID;references:ID" json:"user"`
+	Author User `gorm:"foreignKey:AuthorID;references:ID" json:"author"`
 }
 
 func (Transaction) TableName() string {

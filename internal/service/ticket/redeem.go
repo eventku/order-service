@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	obEntity "go-projects/hexagonal-example/internal/adapter/outbound/entity"
+	eventClient "go-projects/hexagonal-example/internal/adapter/outbound/externals/event"
 	entity "go-projects/hexagonal-example/internal/service/entity/ticket"
 	"go-projects/hexagonal-example/pkg/constants"
 
@@ -35,12 +36,12 @@ func (s service) Redeem(ctx context.Context, request entity.RedeemRequest) error
 		return errors.New("ticket already redeemed")
 	}
 
-	// check if ticket are not expired
-	_, err = s.Repository.Event.GetOneByCode(ctx, trx, userTicket.Code)
+	// pastikan event tiket ini masih ada di backoffice-service.
+	_, err = s.External.Event.GetByID(ctx, userTicket.EventID)
 	if err != nil {
 		trx.Rollback()
-		if errors.Is(err, gorm.ErrRecordNotFound) {
-			log.Error("ticket not found", zap.Error(err))
+		if errors.Is(err, eventClient.ErrEventNotFound) {
+			log.Error("event not found for ticket", zap.Error(err))
 			return errors.New("ticket not found")
 		}
 		return err

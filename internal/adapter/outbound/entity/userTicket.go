@@ -21,8 +21,8 @@ type UserTicket struct {
 	Code       string    `gorm:"column:code;not null;uniqueIndex" json:"code"`
 	Status     string    `gorm:"column:status;not null;default:ACTIVE;index" json:"status"`
 	ValidUntil time.Time `gorm:"column:valid_until;not null" json:"valid_until"`
-	User       User      `gorm:"foreignKey:UserID;references:ID" json:"user"`
-	Event      Event     `gorm:"foreignKey:EventID;references:ID" json:"event"`
+	// Event tidak lagi di-preload di sini: data event ada di backoffice-service.
+	User User `gorm:"foreignKey:UserID;references:ID" json:"user"`
 }
 
 func (UserTicket) TableName() string {
