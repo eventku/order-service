@@ -2,7 +2,7 @@ package user
 
 import (
 	"context"
-	ucEntity "go-projects/hexagonal-example/internal/service/entity/user"
+	ucEntity "go-projects/order-service/internal/service/entity/user"
 )
 
 func (s service) CreateUser(ctx context.Context, user ucEntity.User) error {

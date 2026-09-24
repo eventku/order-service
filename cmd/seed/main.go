@@ -12,8 +12,8 @@ package main
 import (
 	"log"
 
-	"go-projects/hexagonal-example/pkg"
-	"go-projects/hexagonal-example/pkg/di"
+	"go-projects/order-service/pkg"
+	"go-projects/order-service/pkg/di"
 )
 
 func main() {

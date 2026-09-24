@@ -1,9 +1,9 @@
 package di
 
 import (
-	"go-projects/hexagonal-example/internal/adapter/outbound"
-	"go-projects/hexagonal-example/internal/service"
-	"go-projects/hexagonal-example/pkg"
+	"go-projects/order-service/internal/adapter/outbound"
+	"go-projects/order-service/internal/service"
+	"go-projects/order-service/pkg"
 
 	"go.uber.org/dig"
 )

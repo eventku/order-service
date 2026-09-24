@@ -1,8 +1,8 @@
 package cache
 
 import (
-	"go-projects/hexagonal-example/internal/adapter/outbound/cache/ticket"
-	"go-projects/hexagonal-example/internal/adapter/outbound/cache/user"
+	"go-projects/order-service/internal/adapter/outbound/cache/ticket"
+	"go-projects/order-service/internal/adapter/outbound/cache/user"
 
 	"go.uber.org/dig"
 )

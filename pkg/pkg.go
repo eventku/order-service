@@ -1,7 +1,7 @@
 package pkg
 
 import (
-	"go-projects/hexagonal-example/config"
+	"go-projects/order-service/config"
 )
 
 type Package struct {

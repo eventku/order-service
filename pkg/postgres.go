@@ -2,7 +2,7 @@ package pkg
 
 import (
 	"fmt"
-	"go-projects/hexagonal-example/config"
+	"go-projects/order-service/config"
 	"time"
 
 	"gorm.io/driver/postgres"

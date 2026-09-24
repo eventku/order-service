@@ -1,8 +1,8 @@
 package middleware
 
 import (
-	baseEntity "go-projects/hexagonal-example/internal/adapter/inbound/rest/entity"
-	"go-projects/hexagonal-example/pkg/token"
+	baseEntity "go-projects/order-service/internal/adapter/inbound/rest/entity"
+	"go-projects/order-service/pkg/token"
 	"strconv"
 	"strings"
 

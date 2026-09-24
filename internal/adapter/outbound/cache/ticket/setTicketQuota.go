@@ -3,9 +3,9 @@ package ticket
 import (
 	"context"
 	"fmt"
-	"go-projects/hexagonal-example/internal/adapter/outbound/entity"
+	"go-projects/order-service/internal/adapter/outbound/entity"
 )
- 
+
 func (c ticketCache) SetTicketQuota(ctx context.Context, req entity.SetTicketQuotaRequest) error {
 	redisKey := fmt.Sprintf(keyDecrQuota, req.EventID)
 

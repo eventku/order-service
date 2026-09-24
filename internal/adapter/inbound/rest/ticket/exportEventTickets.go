@@ -3,8 +3,8 @@ package ticket
 import (
 	"context"
 	"fmt"
-	baseEntity "go-projects/hexagonal-example/internal/adapter/inbound/rest/entity"
-	ucEntity "go-projects/hexagonal-example/internal/service/entity/ticket"
+	baseEntity "go-projects/order-service/internal/adapter/inbound/rest/entity"
+	ucEntity "go-projects/order-service/internal/service/entity/ticket"
 	"strconv"
 	"time"
 

@@ -1,8 +1,8 @@
 package entity
 
 import (
-	ucEvent "go-projects/hexagonal-example/internal/service/entity/event"
-	ucEntity "go-projects/hexagonal-example/internal/service/entity/ticket"
+	ucEvent "go-projects/order-service/internal/service/entity/event"
+	ucEntity "go-projects/order-service/internal/service/entity/ticket"
 )
 
 type (

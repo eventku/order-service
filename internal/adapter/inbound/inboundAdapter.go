@@ -1,7 +1,7 @@
 package rest
 
 import (
-	"go-projects/hexagonal-example/internal/adapter/inbound/rest"
+	"go-projects/order-service/internal/adapter/inbound/rest"
 
 	"go.uber.org/dig"
 )

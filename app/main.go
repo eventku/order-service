@@ -1,9 +1,9 @@
 package main
 
 import (
-	"go-projects/hexagonal-example/internal/adapter/inbound/rest"
-	"go-projects/hexagonal-example/pkg"
-	"go-projects/hexagonal-example/pkg/di"
+	"go-projects/order-service/internal/adapter/inbound/rest"
+	"go-projects/order-service/pkg"
+	"go-projects/order-service/pkg/di"
 
 	"github.com/gofiber/fiber/v2"
 )

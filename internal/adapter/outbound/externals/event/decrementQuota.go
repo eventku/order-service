@@ -1,0 +1,17 @@
+package event
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"net/http"
+
+	"go-projects/order-service/internal/adapter/outbound/entity"
+)
+
+var ErrInsufficientQuota = errors.New("insufficient event quota")
+
+func (c *client) DecrementQuota(ctx context.Context, id, qty int64) error {
+	err := c.http.Do(ctx, http.MethodPost, fmt.Sprintf("/backoffice/v1/internal/events/%d/quota/decrement", id), entity.QuotaRequest{Quantity: qty}, nil)
+	return mapErr(err)
+}

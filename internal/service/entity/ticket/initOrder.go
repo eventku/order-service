@@ -1,6 +1,6 @@
 package ticket
 
-import "go-projects/hexagonal-example/internal/adapter/outbound/entity"
+import "go-projects/order-service/internal/adapter/outbound/entity"
 
 type (
 	InitOrderRequest struct {

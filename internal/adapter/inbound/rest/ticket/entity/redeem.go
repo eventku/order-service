@@ -1,6 +1,6 @@
 package entity
 
-import ucEntity "go-projects/hexagonal-example/internal/service/entity/ticket"
+import ucEntity "go-projects/order-service/internal/service/entity/ticket"
 
 type (
 	RedeemRequest struct {

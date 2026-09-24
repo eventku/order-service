@@ -1,7 +1,7 @@
 package ticket
 
 import (
-	"go-projects/hexagonal-example/internal/service"
+	"go-projects/order-service/internal/service"
 
 	"go.uber.org/dig"
 )

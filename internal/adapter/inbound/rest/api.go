@@ -1,8 +1,8 @@
 package rest
 
 import (
-	"go-projects/hexagonal-example/internal/adapter/inbound/rest/middleware"
-	"go-projects/hexagonal-example/pkg/token"
+	"go-projects/order-service/internal/adapter/inbound/rest/middleware"
+	"go-projects/order-service/pkg/token"
 
 	"github.com/gofiber/fiber/v2"
 )
@@ -12,7 +12,7 @@ func (i Inbound) ApiRoutes(app *fiber.App) {
 		return ctx.SendString("OK LURD")
 	})
 
-	v1Api := app.Group("v1/api")
+	v1Api := app.Group("order/v1")
 	user := v1Api.Group("users")
 	user.Get("/", i.User.GetAll)
 	v1Api.Post("/register", i.User.RegisterUser)

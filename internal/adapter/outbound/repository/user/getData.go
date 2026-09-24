@@ -2,7 +2,7 @@ package user
 
 import (
 	"context"
-	"go-projects/hexagonal-example/internal/adapter/outbound/entity"
+	"go-projects/order-service/internal/adapter/outbound/entity"
 )
 
 func (r user) GetUser(ctx context.Context) (entity.User, error) {

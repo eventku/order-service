@@ -1,8 +1,8 @@
 package user
 
 import (
-	"go-projects/hexagonal-example/internal/adapter/outbound"
-	"go-projects/hexagonal-example/pkg"
+	"go-projects/order-service/internal/adapter/outbound"
+	"go-projects/order-service/pkg"
 )
 
 type UserService interface {

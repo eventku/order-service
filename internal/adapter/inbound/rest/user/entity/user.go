@@ -1,6 +1,6 @@
 package entity
 
-import ucEntity "go-projects/hexagonal-example/internal/service/entity/user"
+import ucEntity "go-projects/order-service/internal/service/entity/user"
 
 type CreateUserRequest struct {
 	Email string `json:"email"`

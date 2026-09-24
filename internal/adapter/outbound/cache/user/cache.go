@@ -1,6 +1,6 @@
 package user
 
-import "go-projects/hexagonal-example/pkg"
+import "go-projects/order-service/pkg"
 
 type Cache interface {
 	IGetAllUser

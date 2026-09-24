@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"go-projects/hexagonal-example/config"
+	"go-projects/order-service/config"
 
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"

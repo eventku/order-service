@@ -1,8 +1,8 @@
 package rest
 
 import (
-	"go-projects/hexagonal-example/internal/adapter/inbound/rest/ticket"
-	"go-projects/hexagonal-example/internal/adapter/inbound/rest/user"
+	"go-projects/order-service/internal/adapter/inbound/rest/ticket"
+	"go-projects/order-service/internal/adapter/inbound/rest/user"
 
 	"go.uber.org/dig"
 )

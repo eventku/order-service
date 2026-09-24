@@ -3,10 +3,10 @@ package ticket
 import (
 	"context"
 	"errors"
-	obEntity "go-projects/hexagonal-example/internal/adapter/outbound/entity"
-	eventClient "go-projects/hexagonal-example/internal/adapter/outbound/externals/event"
-	entity "go-projects/hexagonal-example/internal/service/entity/ticket"
-	"go-projects/hexagonal-example/pkg/constants"
+	obEntity "go-projects/order-service/internal/adapter/outbound/entity"
+	eventClient "go-projects/order-service/internal/adapter/outbound/externals/event"
+	entity "go-projects/order-service/internal/service/entity/ticket"
+	"go-projects/order-service/pkg/constants"
 
 	"github.com/gofiber/fiber/v2/log"
 	"go.uber.org/zap"

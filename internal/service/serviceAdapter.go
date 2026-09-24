@@ -1,8 +1,8 @@
 package service
 
 import (
-	"go-projects/hexagonal-example/internal/service/ticket"
-	"go-projects/hexagonal-example/internal/service/user"
+	"go-projects/order-service/internal/service/ticket"
+	"go-projects/order-service/internal/service/user"
 
 	"go.uber.org/dig"
 )

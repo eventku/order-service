@@ -1,6 +1,6 @@
 package ticket
 
-import "go-projects/hexagonal-example/pkg"
+import "go-projects/order-service/pkg"
 
 var (
 	// reservasi init order di-key oleh tx_id (diterbitkan saat init order).

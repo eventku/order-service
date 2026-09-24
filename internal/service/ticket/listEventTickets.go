@@ -2,7 +2,7 @@ package ticket
 
 import (
 	"context"
-	ucEntity "go-projects/hexagonal-example/internal/service/entity/ticket"
+	ucEntity "go-projects/order-service/internal/service/entity/ticket"
 )
 
 // ListEventTickets mengembalikan seluruh tiket sebuah event beserta email

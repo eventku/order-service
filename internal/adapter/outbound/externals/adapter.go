@@ -1,7 +1,7 @@
 package externals
 
 import (
-	"go-projects/hexagonal-example/internal/adapter/outbound/externals/event"
+	"go-projects/order-service/internal/adapter/outbound/externals/event"
 
 	"go.uber.org/dig"
 )

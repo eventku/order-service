@@ -1,9 +1,9 @@
 package outbound
 
 import (
-	"go-projects/hexagonal-example/internal/adapter/outbound/cache"
-	"go-projects/hexagonal-example/internal/adapter/outbound/externals"
-	"go-projects/hexagonal-example/internal/adapter/outbound/repository"
+	"go-projects/order-service/internal/adapter/outbound/cache"
+	"go-projects/order-service/internal/adapter/outbound/externals"
+	"go-projects/order-service/internal/adapter/outbound/repository"
 
 	"go.uber.org/dig"
 )

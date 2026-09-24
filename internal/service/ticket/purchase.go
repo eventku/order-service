@@ -4,9 +4,9 @@ import (
 	"context"
 	"strconv"
 
-	obEntity "go-projects/hexagonal-example/internal/adapter/outbound/entity"
-	ucEvent "go-projects/hexagonal-example/internal/service/entity/event"
-	ucEntity "go-projects/hexagonal-example/internal/service/entity/ticket"
+	obEntity "go-projects/order-service/internal/adapter/outbound/entity"
+	ucEvent "go-projects/order-service/internal/service/entity/event"
+	ucEntity "go-projects/order-service/internal/service/entity/ticket"
 
 	"github.com/google/uuid"
 	"go.uber.org/zap"
@@ -155,8 +155,6 @@ func (s service) Purchase(ctx context.Context, req ucEntity.PurchaseRequest) (re
 	if err = trx.Commit().Error; err != nil {
 		return response, err
 	}
-
-	// publish email notification to the user
 
 	// Order sudah terbentuk; bersihkan cache init order (key tx_id).
 	s.Cache.Ticket.ClearInitOrder(ctx, obEntity.CacheInitOrderRequest{TxID: cachedInitOrder.TxID})

@@ -1,6 +1,6 @@
 package user
 
-import "go-projects/hexagonal-example/internal/adapter/outbound/entity"
+import "go-projects/order-service/internal/adapter/outbound/entity"
 
 type User struct {
 	ID    int64

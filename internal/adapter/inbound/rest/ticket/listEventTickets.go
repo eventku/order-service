@@ -2,7 +2,7 @@ package ticket
 
 import (
 	"context"
-	baseEntity "go-projects/hexagonal-example/internal/adapter/inbound/rest/entity"
+	baseEntity "go-projects/order-service/internal/adapter/inbound/rest/entity"
 	"strconv"
 
 	"github.com/gofiber/fiber/v2"

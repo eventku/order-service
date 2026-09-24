@@ -3,10 +3,10 @@ package ticket
 import (
 	"context"
 	"errors"
-	cacheTicket "go-projects/hexagonal-example/internal/adapter/outbound/cache/ticket"
-	"go-projects/hexagonal-example/internal/adapter/outbound/entity"
-	eventClient "go-projects/hexagonal-example/internal/adapter/outbound/externals/event"
-	ucEntity "go-projects/hexagonal-example/internal/service/entity/ticket"
+	cacheTicket "go-projects/order-service/internal/adapter/outbound/cache/ticket"
+	"go-projects/order-service/internal/adapter/outbound/entity"
+	eventClient "go-projects/order-service/internal/adapter/outbound/externals/event"
+	ucEntity "go-projects/order-service/internal/service/entity/ticket"
 	"strconv"
 
 	"github.com/google/uuid"

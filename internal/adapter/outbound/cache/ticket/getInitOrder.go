@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"go-projects/hexagonal-example/internal/adapter/outbound/entity"
+	"go-projects/order-service/internal/adapter/outbound/entity"
 )
 
 func (c ticketCache) GetInitOrder(ctx context.Context, req entity.CacheInitOrderRequest) (entity.CacheInitOrderResponse, error) {

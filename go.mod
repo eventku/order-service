@@ -1,4 +1,4 @@
-module go-projects/hexagonal-example
+module go-projects/order-service
 
 go 1.25.0
 

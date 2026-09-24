@@ -18,8 +18,8 @@ import (
 	"os"
 	"strconv"
 
-	"go-projects/hexagonal-example/config"
-	"go-projects/hexagonal-example/migration"
+	"go-projects/order-service/config"
+	"go-projects/order-service/migration"
 
 	"github.com/golang-migrate/migrate/v4"
 	_ "github.com/golang-migrate/migrate/v4/database/postgres"

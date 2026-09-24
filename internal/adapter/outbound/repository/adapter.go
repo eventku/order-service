@@ -1,10 +1,10 @@
 package repository
 
 import (
-	"go-projects/hexagonal-example/internal/adapter/outbound/repository/transaction"
-	"go-projects/hexagonal-example/internal/adapter/outbound/repository/user"
-	"go-projects/hexagonal-example/internal/adapter/outbound/repository/userRegistration"
-	"go-projects/hexagonal-example/internal/adapter/outbound/repository/userTicket"
+	"go-projects/order-service/internal/adapter/outbound/repository/transaction"
+	"go-projects/order-service/internal/adapter/outbound/repository/user"
+	"go-projects/order-service/internal/adapter/outbound/repository/userRegistration"
+	"go-projects/order-service/internal/adapter/outbound/repository/userTicket"
 
 	"go.uber.org/dig"
 )

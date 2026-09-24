@@ -3,7 +3,7 @@ package user
 import (
 	"context"
 	"encoding/json"
-	"go-projects/hexagonal-example/internal/adapter/outbound/entity"
+	"go-projects/order-service/internal/adapter/outbound/entity"
 	"time"
 )
 

@@ -2,8 +2,8 @@ package user
 
 import (
 	"context"
-	"go-projects/hexagonal-example/internal/adapter/inbound/rest/entity"
-	userEntity "go-projects/hexagonal-example/internal/adapter/inbound/rest/user/entity"
+	"go-projects/order-service/internal/adapter/inbound/rest/entity"
+	userEntity "go-projects/order-service/internal/adapter/inbound/rest/user/entity"
 
 	"github.com/gofiber/fiber/v2"
 )

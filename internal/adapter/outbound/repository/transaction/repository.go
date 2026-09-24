@@ -1,6 +1,6 @@
 package transaction
 
-import "go-projects/hexagonal-example/pkg"
+import "go-projects/order-service/pkg"
 
 type Repository interface {
 	ICreate

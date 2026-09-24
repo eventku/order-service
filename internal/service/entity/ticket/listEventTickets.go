@@ -3,7 +3,7 @@ package ticket
 import (
 	"time"
 
-	obEntity "go-projects/hexagonal-example/internal/adapter/outbound/entity"
+	obEntity "go-projects/order-service/internal/adapter/outbound/entity"
 )
 
 type (
