@@ -24,6 +24,9 @@ func (i Inbound) ApiRoutes(app *fiber.App) {
 	ticket.Post("/init-order", i.Ticket.InitOrder)
 	ticket.Post("/claim", i.Ticket.Purchase)
 	ticket.Post("/redeem", i.Ticket.Redeem)
+	// webhook publik Duitku (lihat DUITKU_CALLBACK_URL); otentikasi lewat
+	// signature body, bukan middleware auth.
+	ticket.Post("/purchase-callback", i.Ticket.PurchaseCallback)
 
 	// author area. Register/login/refresh dan CRUD event kini ada di
 	// backoffice-service; token yang diterbitkan di sana divalidasi di sini

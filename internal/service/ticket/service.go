@@ -7,6 +7,7 @@ import (
 
 type TicketService interface {
 	IPurchase
+	IPurchaseCallback
 	IRedeem
 	IInitOrder
 	IListEventTickets
