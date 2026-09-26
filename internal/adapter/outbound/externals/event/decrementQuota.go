@@ -9,9 +9,12 @@ import (
 	"go-projects/order-service/internal/adapter/outbound/entity"
 )
 
-var ErrInsufficientQuota = errors.New("insufficient event quota")
+var (
+	ErrInsufficientQuota    = errors.New("insufficient event quota")
+	BackofficeQuotaEndpoint = "/backoffice/v1/internal/events/%d/quota/decrement"
+)
 
-func (c *client) DecrementQuota(ctx context.Context, id, qty int64) error {
-	err := c.http.Do(ctx, http.MethodPost, fmt.Sprintf("/backoffice/v1/internal/events/%d/quota/decrement", id), entity.QuotaRequest{Quantity: qty}, nil)
+func (c *external) DecrementQuota(ctx context.Context, id, qty int64) error {
+	err := c.http.Do(ctx, http.MethodPost, fmt.Sprintf(BackofficeQuotaEndpoint, id), entity.QuotaRequest{Quantity: qty}, nil)
 	return mapErr(err)
 }

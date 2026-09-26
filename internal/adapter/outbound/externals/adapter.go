@@ -12,7 +12,7 @@ type External struct {
 	// inject external service here
 	// Mail mail
 	// Payment payment
-	Event event.Client
+	Event event.External
 }
 
 func Register(container *dig.Container) error {
