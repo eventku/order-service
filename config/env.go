@@ -11,6 +11,7 @@ type Config struct {
 	PostgresConfig
 	RedisConfig
 	StorageConfig
+	DuitkuConfig
 }
 
 func InitEnv() {
