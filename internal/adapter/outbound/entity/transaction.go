@@ -21,6 +21,7 @@ type Transaction struct {
 	EventID         int64           `gorm:"column:event_id;not null;index" json:"event_id"`
 	AuthorID        int64           `gorm:"column:author_id;not null;index" json:"author_id"`
 	Status          string          `gorm:"column:status;not null;default:PENDING;index" json:"status"`
+	Quantity        int64           `gorm:"column:quantity;not null;default:1" json:"quantity"`
 	Amount          float64         `gorm:"column:amount;not null" json:"amount"`
 	AmountDeduction sql.NullFloat64 `gorm:"column:amount_deduction" json:"amount_deduction,omitempty"`
 	PromoID         sql.NullInt64   `gorm:"column:promo_id" json:"promo_id,omitempty"`

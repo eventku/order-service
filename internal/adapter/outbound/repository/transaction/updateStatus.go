@@ -8,11 +8,16 @@ import (
 )
 
 func (r transaction) UpdateStatus(ctx context.Context, orm *gorm.DB, trx entity.Transaction) error {
+	values := map[string]interface{}{"status": trx.Status}
+	if trx.PaymentAt != nil {
+		values["payment_at"] = trx.PaymentAt
+	}
+
 	// Model wajib supaya GORM tahu tabel target saat Updates pakai map.
 	err := orm.WithContext(ctx).
 		Model(&entity.Transaction{}).
 		Where("tx_id = ?", trx.TxID).
-		Updates(map[string]interface{}{"status": trx.Status}).Error
+		Updates(values).Error
 	if err != nil {
 		return err
 	}
