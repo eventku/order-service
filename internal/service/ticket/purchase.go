@@ -20,6 +20,8 @@ func (s service) Purchase(ctx context.Context, req ucEntity.PurchaseRequest) (re
 		quotaDecremented    bool
 		decrementedEventID  int64
 		decrementedQuantity int64
+		paymentUrl          string
+		reference           string
 	)
 
 	// Kompensasi saga: DecrementQuota kini panggilan HTTP ke backoffice-service,
@@ -97,6 +99,7 @@ func (s service) Purchase(ctx context.Context, req ucEntity.PurchaseRequest) (re
 		EventID:  event.ID,
 		AuthorID: 1,
 		Status:   status,
+		Quantity: cachedInitOrder.Quantity,
 		Amount:   event.Price * float64(cachedInitOrder.Quantity),
 	}
 	if err = s.Repository.Transaction.Create(ctx, trx, transaction); err != nil {
@@ -145,11 +148,30 @@ func (s service) Purchase(ctx context.Context, req ucEntity.PurchaseRequest) (re
 		// kirim lewat mailer. Pengiriman ditunda — mekanisme email menyusul.
 
 	} else {
-		// call payment gateway api (event berbayar) -- belum ada, dibiarkan
-		// gateway request (log ke gateway_requests) -- menyusul bareng call gateway
-		// TODO(callback): saat callback sukses, kurangi kuota via
-		// s.External.Event.DecrementQuota(ctx, event.ID, quantity) bareng
-		// penerbitan tiket. Belum di sini karena tiket paid terbit di callback.
+		// event berbayar: buat transaksi di Duitku, arahkan customer ke
+		// PaymentUrl. Kuota & tiket baru diproses saat callback sukses masuk
+		// (lihat PurchaseCallback) karena pembayaran belum tentu selesai di sini.
+		inquiryResp, inquiryErr := s.External.Duitku.Inquiry(ctx, obEntity.DuitkuInquiryRequest{
+			PaymentAmount:   int64(transaction.Amount),
+			PaymentMethod:   req.PaymentMethod,
+			MerchantOrderId: cachedInitOrder.TxID,
+			ProductDetails:  event.Name,
+			Email:           req.Email,
+			ItemDetails: []obEntity.DuitkuItemDetail{
+				{Name: event.Name, Price: int64(event.Price), Quantity: cachedInitOrder.Quantity},
+			},
+			CustomerDetail: obEntity.DuitkuCustomerDetail{
+				FirstName: emailLocalPart(req.Email),
+				Email:     req.Email,
+			},
+			ExpiryPeriod: 60,
+		})
+		if inquiryErr != nil {
+			trx.Rollback()
+			return response, inquiryErr
+		}
+		paymentUrl = inquiryResp.PaymentUrl
+		reference = inquiryResp.Reference
 	}
 
 	if err = trx.Commit().Error; err != nil {
@@ -159,7 +181,7 @@ func (s service) Purchase(ctx context.Context, req ucEntity.PurchaseRequest) (re
 	// Order sudah terbentuk; bersihkan cache init order (key tx_id).
 	s.Cache.Ticket.ClearInitOrder(ctx, obEntity.CacheInitOrderRequest{TxID: cachedInitOrder.TxID})
 
-	response = ucEntity.PurchaseResponse{Status: status}
+	response = ucEntity.PurchaseResponse{Status: status, PaymentUrl: paymentUrl, Reference: reference}
 	return response, nil
 }
 

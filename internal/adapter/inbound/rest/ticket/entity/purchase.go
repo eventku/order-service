@@ -10,6 +10,9 @@ type (
 		TxID    string          `json:"tx_id"`
 		Email   string          `json:"email"`
 		Answers []AnswerPayload `json:"answers"`
+		// PaymentMethod: kode channel pembayaran Duitku, opsional (lihat
+		// https://docs.duitku.com untuk daftar kode per metode).
+		PaymentMethod string `json:"payment_method"`
 	}
 
 	// AnswerPayload: satu jawaban formulir; value selalu array (text/select isi
@@ -26,8 +29,9 @@ func (r PurchaseRequest) ToUcEntity() ucEntity.PurchaseRequest {
 		answers = append(answers, ucEvent.AnswerInput{FieldID: a.FieldID, Value: a.Value})
 	}
 	return ucEntity.PurchaseRequest{
-		TxID:    r.TxID,
-		Email:   r.Email,
-		Answers: answers,
+		TxID:          r.TxID,
+		Email:         r.Email,
+		Answers:       answers,
+		PaymentMethod: r.PaymentMethod,
 	}
 }

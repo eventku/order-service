@@ -4,7 +4,17 @@ import (
 	cryptoRand "crypto/rand"
 	"fmt"
 	"io"
+	"strings"
 )
+
+// emailLocalPart mengambil bagian sebelum "@" untuk dipakai sebagai nama
+// depan customer di payment gateway saat belum ada nama asli tersimpan.
+func emailLocalPart(email string) string {
+	if at := strings.IndexByte(email, '@'); at > 0 {
+		return email[:at]
+	}
+	return email
+}
 
 func (s service) generateSecureRandomString(length int) (string, error) {
 	const letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
